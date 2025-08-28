@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about HTML (HyperText Markup Language) - the standard markup language for creating web pages and web applications."/>
+    <meta name="Keywords" content="HTML, HyperText Markup Language, Web Development, Frontend, Web Design">
+    <meta name="author" content="Shraminda Thapa">
+    <meta name="copyright" content="Copyright ©2025" />
+    <title>HTML - The Foundation of Web Development</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+    <style>
+        :root {
+            --primary: #6f42c1;
+            --secondary: #0dcaf0;
+            --dark: #121421;
+            --darker: #0a0c17;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Navbar */
+        .navbar {
+            background: rgba(10, 12, 23, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(111, 66, 193, 0.2);
+            padding: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 100%;
+        }
+        
+        .btn-glow {
+            background: var(--gradient);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 10px 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(111, 66, 193, 0.5);
+        }
+        
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(111, 66, 193, 0.8);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 12, 23, 0.9), rgba(10, 12, 23, 0.9)), 
+                        url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 100px;
+            margin-top: 76px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+        
+        /* Content Cards */
+        .content-card {
+            background: rgba(18, 20, 33, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(111, 66, 193, 0.2);
+            height: 100%;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(111, 66, 193, 0.2);
+            border-color: rgba(111, 66, 193, 0.4);
+        }
+        
+        .card-title {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        /* Feature Icons */
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Code Examples */
+        .code-example {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .code-example pre {
+            margin: 0;
+            color: #f8f9fa;
+        }
+        
+        .code-example .tag {
+            color: #e06c75;
+        }
+        
+        .code-example .attr {
+            color: #d19a66;
+        }
+        
+        .code-example .value {
+            color: #98c379;
+        }
+        
+        /* HTML Element Cards */
+        .element-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .element-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .element-name {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            border-top: 1px solid rgba(111, 66, 193, 0.2);
+            padding-top: 50px;
+        }
+        
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+        
+        .social-icon:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 20px rgba(111, 66, 193, 0.5);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 25px rgba(111, 66, 193, 0.7);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .content-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/images/logo.png" alt="Logo">
+                <span>e-portfolio</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="css.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="js.html">JavaScript</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bs.html">Bootstrap</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a class="btn btn-glow btn-sm" href="#">Login</a>
+                    <a class="btn btn-outline-light btn-sm ms-2" href="#">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container text-center">
+            <h1 class="hero-title">HTML Framework</h1>
+            <p class="hero-subtitle">The Foundation of Web Development</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <span class="badge bg-primary bg-gradient p-2">Structure</span>
+                <span class="badge bg-info bg-gradient p-2">Semantics</span>
+                <span class="badge bg-purple bg-gradient p-2">Accessibility</span>
+                <span class="badge bg-success bg-gradient p-2">Web Standards</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Introduction -->
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">What is HTML?</h2>
+                        <p class="lead">HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser. It defines the structure and content of web pages.</p>
+                        <p>HTML consists of a series of elements that you use to enclose, wrap, or mark up different parts of the content to make it appear or act in a certain way. The enclosing tags can make content into a hyperlink to connect to another page, italicize words, and so on.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Features -->
+            <h2 class="text-center mb-4">Key Features of HTML</h2>
+            <div class="row mb-5">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="content-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4>Markup Language</h4>
+                        <p>Uses tags to define elements and structure content</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="content-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-sitemap"></i>
+                        </div>
+                        <h4>Document Structure</h4>
+                        <p>Defines the hierarchical structure of web documents</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="content-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h4>Hypertext</h4>
+                        <p>Creates connections between documents via hyperlinks</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="content-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <h4>Accessibility</h4>
+                        <p>Supports creating accessible web content for all users</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HTML Structure -->
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">Basic HTML Document Structure</h2>
+                        <p>Every HTML document follows a basic structure that includes essential elements:</p>
+                        
+                        <div class="code-example mb-4">
+                            <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="value">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="value">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="value">"viewport"</span> <span class="attr">content=</span><span class="value">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Document Title<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>This is a Heading<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;!DOCTYPE html&gt;</h5>
+                                    <p>Declares the document type and HTML version</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;html&gt;</h5>
+                                    <p>The root element that wraps all content</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;head&gt;</h5>
+                                    <p>Contains meta information about the document</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;body&gt;</h5>
+                                    <p>Contains the visible content of the document</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HTML Elements -->
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">Common HTML Elements</h2>
+                        <p>HTML provides a wide range of elements to structure content. Here are some of the most commonly used ones:</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Element</th>
+                                        <th>Description</th>
+                                        <th>Example</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>&lt;h1&gt; to &lt;h6&gt;</code></td>
+                                        <td>Heading elements</td>
+                                        <td><code>&lt;h1&gt;Main Title&lt;/h1&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;p&gt;</code></td>
+                                        <td>Paragraph</td>
+                                        <td><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;a&gt;</code></td>
+                                        <td>Anchor (hyperlink)</td>
+                                        <td><code>&lt;a href="page.html"&gt;Link&lt;/a&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;img&gt;</code></td>
+                                        <td>Image</td>
+                                        <td><code>&lt;img src="image.jpg" alt="Description"&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;div&gt;</code></td>
+                                        <td>Division or section</td>
+                                        <td><code>&lt;div&gt;Content here&lt;/div&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;span&gt;</code></td>
+                                        <td>Inline container</td>
+                                        <td><code&gt;span&gt;Inline content&lt;/span&gt;</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</code></td>
+                                        <td>Lists</td>
+                                        <td><code>&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HTML History -->
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">HTML Version History</h2>
+                        <div class="roadmap">
+                            <div class="roadmap-item">
+                                <h4>HTML 1.0 (1993)</h4>
+                                <p>The first version of HTML with basic text formatting elements and hyperlinks.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <h4>HTML 2.0 (1995)</h4>
+                                <p>Standardized HTML with form elements and table support. Became the official standard.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <h4>HTML 3.2 (1997)</h4>
+                                <p>Added support for tables, applets, text flow around images, and superscripts/subscripts.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <h4>HTML 4.01 (1999)</h4>
+                                <p>Introduced stylesheets, scripting, and accessibility features. A major milestone.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <h4>XHTML (2000)</h4>
+                                <p>Reformulation of HTML as an XML application with stricter syntax rules.</p>
+                            </div>
+                            <div class="roadmap-item">
+                                <h4>HTML5 (2014)</h4>
+                                <p>Major revision with new semantic elements, multimedia support, and APIs for web applications.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HTML Features -->
+            <div class="row mb-5">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">HTML Semantic Elements</h2>
+                        <p>HTML introduced new semantic elements that clearly define different parts of a web page, making the structure more meaningful:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;header&gt;</h5>
+                                    <p>Represents introductory content or navigational aids</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;nav&gt;</h5>
+                                    <p>Defines a section of navigation links</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;main&gt;</h5>
+                                    <p>Specifies the main content of the document</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;article&gt;</h5>
+                                    <p>Represents self-contained composition</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;section&gt;</h5>
+                                    <p>Defines a section in a document</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="element-card">
+                                    <h5 class="element-name">&lt;footer&gt;</h5>
+                                    <p>Represents the footer of a document or section</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- HTML Example -->
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="content-card">
+                        <h2 class="card-title">HTML in Action</h2>
+                        <p>Here's a simple example of HTML creating a basic web page structure with semantic elements:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="code-example">
+                                    <pre><code><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="value">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Web Page<span class="tag">&lt;/title&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="tag">&lt;header&gt;</span>
+        <span class="tag">&lt;h1&gt;</span>Website Title<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;nav&gt;</span>
+            <span class="tag">&lt;a</span> <span class="attr">href=</span><span class="value">"#"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+            <span class="tag">&lt;a</span> <span class="attr">href=</span><span class="value">"#"</span><span class="tag">&gt;</span>About<span class="tag&gt;&lt;/a&gt;</span>
+        <span class="tag">&lt;/nav&gt;</span>
+    <span class="tag">&lt;/header&gt;</span>
+    
+    <span class="tag">&lt;main&gt;</span>
+        <span class="tag">&lt;article&gt;</span>
+            <span class="tag">&lt;h2&gt;</span>Article Title<span class="tag">&lt;/h2&gt;</span>
+            <span class="tag">&lt;p&gt;</span>Article content...<span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;/article&gt;</span>
+    <span class="tag">&lt;/main&gt;</span>
+    
+    <span class="tag">&lt;footer&gt;</span>
+        <span class="tag">&lt;p&gt;</span>&copy; 2025 My Website<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/footer&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></code></pre>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4 bg-dark rounded mt-3">
+                                    <header class="border-bottom mb-3 pb-2 border-secondary">
+                                        <h1 class="h3">Website Title</h1>
+                                        <nav class="nav">
+                                            <a class="nav-link text-info" href="#">Home</a>
+                                            <a class="nav-link text-info" href="#">About</a>
+                                        </nav>
+                                    </header>
+                                    <main>
+                                        <article>
+                                            <h2 class="h4">Article Title</h2>
+                                            <p>Article content...</p>
+                                        </article>
+                                    </main>
+                                    <footer class="border-top mt-3 pt-2 border-secondary">
+                                        <p class="small">© 2025 My Website</p>
+                                    </footer>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" class="btn btn-glow" target="_blank">HTML Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-uppercase mb-4">e-portfolio</h5>
+                    <p>The ultimate resource for modern web development technologies and frameworks.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5 class="text-uppercase mb-4">Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="fullstack.html">Full Stack</a></li>
+                        <li class="mb-2"><a href="html.html">HTML</a></li>
+                        <li class="mb-2"><a href="css.html">CSS</a></li>
+                        <li class="mb-2"><a href="js.html">JavaScript</a></li>
+                        <li class="mb-2"><a href="bs.html">Bootstrap</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="text-uppercase mb-4">Resources</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#">Documentation</a></li>
+                        <li class="mb-2"><a href="#">Tutorials</a></li>
+                        <li class="mb-2"><a href="#">Examples</a></li>
+                        <li class="mb-2"><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h5 class="text-uppercase mb-4">Connect With Us</h5>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center py-4 mt-4 border-top border-secondary">
+            <p class="mb-0">Powered by Shraminda Thapa. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.style.padding = '8px 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(111, 66, 193, 0.3)';
+            } else {
+                navbar.style.padding = '12px 0';
+                navbar.style.boxShadow = '0 2px 20px rgba(111, 66, 193, 0.2)';
+            }
+        });
+    </script>
+</body>
+</html>
